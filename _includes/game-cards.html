@@ -1,0 +1,17 @@
+<ul class="game-cards">
+  {%- for game in include.games %}
+  <li class="game-card">
+    <a href="{{ game.url | relative_url }}">
+      <div class="game-card-thumb">
+        {%- if game.thumbnail %}
+        <img src="{{ game.thumbnail | relative_url }}" alt="" loading="lazy">
+        {%- endif %}
+      </div>
+      <h3>{{ game.title }}</h3>
+      {%- if game.description %}
+      <p>{{ game.description }}</p>
+      {%- endif %}
+    </a>
+  </li>
+  {%- endfor %}
+</ul>

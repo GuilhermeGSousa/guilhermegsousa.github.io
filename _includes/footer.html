@@ -1,0 +1,10 @@
+<footer class="site-footer">
+  <div class="wrap site-footer-inner">
+    <p>&copy; {{ site.time | date: '%Y' }} {{ site.author }}</p>
+    <ul class="footer-links">
+      <li><a href="https://github.com/{{ site.social.github }}">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/{{ site.social.linkedin }}/">LinkedIn</a></li>
+      <li><a href="{{ '/feed.xml' | relative_url }}">RSS</a></li>
+    </ul>
+  </div>
+</footer>

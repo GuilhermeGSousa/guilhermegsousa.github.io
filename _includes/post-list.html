@@ -1,0 +1,13 @@
+<ul class="post-list">
+  {%- for post in include.posts limit: include.limit %}
+  <li>
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+    <div>
+      <a class="post-list-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      {%- if post.description %}
+      <p>{{ post.description }}</p>
+      {%- endif %}
+    </div>
+  </li>
+  {%- endfor %}
+</ul>

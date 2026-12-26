@@ -1,310 +1,35 @@
-<!DOCTYPE html>
-<html class="no-js" lang="en">
+---
+layout: default
+---
+<section class="intro">
+  <h1>Hi, I'm Guilherme.</h1>
+  <p>
+    I'm a software engineer working on game technology, mostly character animation
+    and the engines that drive it. I write here about how things work and what I learn
+    building them. <a href="{{ '/about/' | relative_url }}">More about me</a>.
+  </p>
+</section>
 
-<head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta property="og:description" content="My personal CV webpage">
-    <meta property="og:image" href="images/favicon.png">
-    <title>Guilherme Sousa</title>
-	<link rel="shortcut icon" href="images/favicon.png" type="image/x-icon">
-	<link rel="icon" href="images/favicon.png" type="image/x-icon">
-    <link href="https://fonts.googleapis.com/css?family=Lato:300,400,700,900" rel="stylesheet">
-    <link rel="stylesheet" href="libs/font-awesome/css/font-awesome.min.css">
-    <link href="css/bootstrap.min.css" rel="stylesheet">
-    <link href="css/styles.css" rel="stylesheet">
-    <script src="js/jquery.min.js"></script>
-</head>
+<section class="home-section">
+  <div class="section-heading">
+    <h2>Latest posts</h2>
+    <a href="{{ '/blog/' | relative_url }}">All posts</a>
+  </div>
+  {%- if site.posts.size > 0 %}
+  {% include post-list.html posts=site.posts limit=5 %}
+  {%- else %}
+  <p class="empty">Nothing published yet.</p>
+  {%- endif %}
+</section>
 
-<body>
-    <div id="mobile-menu-open" class="shadow-large">
-        <i class="fa fa-bars" aria-hidden="true"></i>
-    </div>
-    <!-- End #mobile-menu-toggle -->
-    <header>
-        <div id="mobile-menu-close">
-            <span>Close</span> <i class="fa fa-times" aria-hidden="true"></i>
-        </div>
-        <ul id="menu" class="shadow">
-            <li>
-                <a href="#about">About</a>
-            </li>
-            <li>
-                <a href="#experience">Experience</a>
-            </li>
-            <li>
-                <a href="#education">Education</a>
-            </li>
-            <li>
-                <a href="#projects">Projects</a>
-            </li>
-            <li>
-                <a href="#skills">Skills</a>
-            </li>
-        </ul>
-    </header>
-    <!-- End header -->
-
-    <div id="lead">
-        <div id="lead-content">
-            <h1>Guilherme Sousa</h1>
-            <h2>Data Engineer/Software Developer</h2>
-        </div>
-        <!-- End #lead-content -->
-
-        <div id="lead-overlay"></div>
-
-        <div id="lead-down">
-            <span>
-                <i class="fa fa-chevron-down" aria-hidden="true"></i>
-            </span>
-        </div>
-        <!-- End #lead-down -->
-    </div>
-    <!-- End #lead -->
-
-    <div id="about">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-4">
-                    <h2 class="heading">About Me</h2>
-                </div>
-                <div class="col-md-8">
-                    <p>
-                        Hi. I'm Guilherme, I'm a <b>software developper and data engineer</b>, nice to meet you!
-                        <br><br>
-                        After graduating with a Master's degree in Aerospace Engineering (IST, University Of Lisbon), I've worked for <b>over 5 years</b> for companies such as Thales, Airbus and FittingBox, on projects ranging from AI chatbots to mobile developpment. 
-                        I now work remotely as a freelance, solving problems with great code. 
-                        <br><br>
-                        Interested in working together? <b><a href="#contact">Get in touch!</a></b>
-                    </p>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- End #about -->
-
-    <div id="skills">
-        <h2 class="heading">Skills</h2>
-        <ul>
-            <li>C/C++ 17</li>
-            <li>Python</li>
-            <li>C#</li>
-            <li>Machine Learning</li>
-            <li>Agile</li>
-            <li>Git</li>
-            <li>CI/CD</li>
-            <li>AWS</li>
-            <li>Docker</li>
-            <li>SQL</li>
-            <li>Unity</li>
-            <li>Kotlin</li>
-        </ul>
-        <br>
-        <div>Some other tools and librairies that I've worked with:</div> 
-        <ul>
-            <li>OpenCV</li>
-            <li>Pandas</li>
-            <li>Pytorch</li>
-            <li>PySpart</li>
-            <li>Scikit-Learn</li>
-   
-        </ul>
-    </div>
-    <!-- End #skills -->
-
-    <div id="experience" class="background-alt">
-        <h2 class="heading">Experiences</h2>
-        <div id="experience-timeline">
-            <div data-date="September 2019 - Now">
-                <h3>Technical Lead</h3>
-                <h4>FittingBox</h4>
-                As a member of the R&D team, I work on the design and implementation of solutions to improve the Virtual Glasses TryOn experience of our users.<br><br>
-                <p>
-                    <b>Multiplatform C++ Development</b> Implemented FittingBox's AR solutions for native, HTML and iOS platforms
-                </p>
-                <br>
-                <p>
-                    <b>Techical Lead</b> Responsible for the R&D python codebase quality, architecture and deliverables
-                </p>
-
-            </div>
-            <div data-date="March 2019 - August 2019">
-                <h3>R&D Engineer</h3>
-                <h4>Liberty Rider</h4>
-                    Used data analysis and Machine Learning algorithms to study and deploy improvements to Liberty Rider's accident detection solution.
-            </div>
-            <div data-date="May 2018 - February 2019">
-                <h3>Data Scientist Consultant</h3>
-                <h4>Airbus/SII</h4>
-                As a member of the SII Big Data team, I worked as a data scientist consultant on two separate Airbus projects
-                <br><br>
-                <p>
-                    <b>Free Maintenance</b> Solution using Voice Recognition, Voice Synthesis and Natural Language Processing to facilitate the workflow of maintenance operators
-                </p>
-                <br>
-                <p>
-                    <b>ATA42 Log Analysis</b> Framework for data processing of maintenance logs for root cause prediction and automatic analysis
-                </p>
-            </div>
-            <div data-date="October 2017 - May 2018">
-                <h3>Software Developer</h3>
-                <h4>THALES Avionics/SII</h4>
-                    Worked as an embedded software developer of the Flight Warning System for the Sukhoi SuperJet and ATR models.
-            </div>
-            <div data-date="October 2017 - May 2018">
-                <h3>Seoftware Developer</h3>
-                <h4>THALES Avionics/SII</h4>
-                Worked as an embedded software developer of the Flight Warning System for the Sukhoi SuperJet and ATR models.
-            </div>
-            <div data-date="February 2017 – June 2017">
-                <h3>ENAC - Toulouse</h3>
-                <h4>MSc research internship</h4>
-                Developped at the MAIAA (Applied Mathematics, Computer Science and Automation) department of ENAC a non-linear controller for commercial aircraft using neural networks and machine learning, allowing it to follow 4D trajectories, facilitating air traffic control. You can read my thesis <a href="https://github.com/GuilhermeGSousa/Thesis/blob/master/Thesis.pdf">here</a>.
-            </div>
-    
-    
-    
-        </div>
-    </div>
-    <!-- End #experience -->
-
-    <div id="education">
-        <h2 class="heading">Education</h2>
-        <div class="education-block">
-            <h3>Instituto Superior Técnico of Lisbon</h3>
-            <span class="education-date">Sept 2016 - June 2017</span>
-            <h4>MSc of Avionics and Systems</h4>
-            <ul>For my master degree with a specialization in Avionics and Systems, some of the studied subjects included
-                <li>
-                    Discrete control theory and Real Time control
-                </li>
-                <li>
-                    Signal treatment
-                </li>
-                <li>
-                    Artificial Intelligence
-                </li>
-                <li>
-                    Guidance Systems and Air Traffic Management
-                </li>
-            </ul>
-        </div>
-        <div class="education-block">
-            <h3>IPSA</h3>
-            <span class="education-date">Feb 2016 - June 2016</span>
-            <h4>ERASMUS program in Paris</h4>
-            <ul>As a first semester in the mechatronics specialization in IPSA, the studied subjects were
-                <li>
-                    UML and object oriented programming
-                </li>
-                <li>
-                    Automation and control theory
-                </li>
-                <li>
-                    Artificial Intelligence    
-                </li>
-            </ul>
-        </div>
-        <div class="education-block">
-            <h3>Instituto Superior Técnico of Lisbon</h3>
-            <span class="education-date">Sept 2012 - July 2015</span>
-            <h4>Bachelor of Aerospace Engineering</h4>
-            <ul>Studied subjects include
-                <li>
-                    Flight and orbital mechanics
-                </li>
-                <li>
-                    Control theory and Kalman filtering
-                </li>
-                <li>
-                    Electronics and circuit theory
-                </li>
-            </ul>
-        </div>
-
-        <!-- End .education-block -->
-    </div>
-    <!-- End #education -->
-
-    <div id="projects" class="background-alt">
-        <h2 class="heading">Projects</h2>
-        <div class="container">
-            <div class="row">
-                <div class="project shadow-large">
-                    <div class="project-image">
-                        <img src="images/flappy_bird.png" />
-                    </div>
-                    <!-- End .project-image -->
-                    <div class="project-info">
-                        <h3>Teaching a computer to play Flappy Birds</h3>
-                        <p>
-                            Open-source project using reinforcement learning algorithms to teach an AI to play arcade games through trial and error. Implemented using Tensorflow & Keras, with Deep Deteministic Policy Gradient and Deep Q Networks algorithms.
-                        </p>
-                        <a href="https://github.com/GuilhermeGSousa/rl-flappy-bird">View Project</a>
-                    </div>
-                    <!-- End .project-info -->
-                </div>
-
-
-                <div class="project shadow-large">
-                    <div class="project-image">
-                        <img src="images/project.jpg" />
-                    </div>
-                    <!-- End .project-image -->
-                    <div class="project-info">
-                        <h3>This website</h3>
-                        <p>
-                            Making this website was my first contact with the world of web developpment, HTML, CSS, JavaScript and JSON. It gave me an elegant and simple way of presenting me and some of my work to those who could be interested by it. Feel free to use the link to the repository below and modify it to make your own webpage!
-                        </p>
-                        <a href="https://github.com/GuilhermeGSousa/guilhermegsousa.github.io">View Project</a>
-                    </div>
-                    <!-- End .project-info -->
-                </div>
-                <!-- End .project -->
-        </div>
-    </div>
-    <!-- End #projects -->
-
-    <div id="contact">
-        <h2>Get in touch</h2>
-        
-        
-    </div>
-    <!-- End Personal Assistant -->
-
-    </div>
-    <footer>
-        <div class="container">
-            <div class="row">
-                <div class="col-sm-5 copyright">
-                    <p>
-                        Copyright &copy; 2017 GUILHERME SOUSA
-                    </p>
-                </div>
-                <div class="col-sm-2 top">
-                    <span id="to-top">
-                        <i class="fa fa-chevron-up" aria-hidden="true"></i>
-                    </span>
-                </div>
-                <div class="col-sm-5 social">
-                    <ul>
-                        <li>
-                            <a href="https://github.com/GuilhermeGSousa" target="_blank"><i class="fa fa-github" aria-hidden="true"></i></a>
-                        </li>
-                        <li>
-                            <a href="https://www.linkedin.com/in/guilhermegsousa/" target="_blank"><i class="fa fa-linkedin-square" aria-hidden="true"></i></a>
-                        </li>
-                    </ul>
-
-                </div>
-            </div>
-        </div>
-    </footer>
-    <!-- End footer -->
-    <script src="js/scripts.min.js"></script>
-    <script src="js/ai.js"></script>
-</body>
-
-</html>
+{%- assign games = site.games | sort: 'date' | reverse %}
+{%- if games.size > 0 %}
+<section class="home-section">
+  <div class="section-heading">
+    <h2>Games</h2>
+    <a href="{{ '/games/' | relative_url }}">All games</a>
+  </div>
+  {%- assign latest_games = games | slice: 0, 3 %}
+  {% include game-cards.html games=latest_games %}
+</section>
+{%- endif %}

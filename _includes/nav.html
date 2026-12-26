@@ -1,0 +1,12 @@
+<header class="site-header">
+  <div class="wrap site-header-inner">
+    <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <nav class="site-nav" aria-label="Main">
+      {%- assign section = page.url | split: '/' | slice: 1 | first %}
+      {%- if page.collection == 'posts' %}{% assign section = 'blog' %}{% endif %}
+      <a href="{{ '/blog/' | relative_url }}"{% if section == 'blog' %} aria-current="page"{% endif %}>Blog</a>
+      <a href="{{ '/games/' | relative_url }}"{% if section == 'games' %} aria-current="page"{% endif %}>Games</a>
+      <a href="{{ '/about/' | relative_url }}"{% if section == 'about' %} aria-current="page"{% endif %}>About</a>
+    </nav>
+  </div>
+</header>

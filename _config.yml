@@ -1,0 +1,61 @@
+title: Guilherme Sousa
+description: Technical writing on game engines, character animation, and whatever else I'm building.
+author: Guilherme Sousa
+lang: en
+url: https://guilhermegsousa.github.io
+baseurl: ""
+
+social:
+  github: GuilhermeGSousa
+  linkedin: guilhermegsousa
+
+# The engine credited on game pages unless a game sets its own `engine`.
+engine:
+  name: Concerto
+  url: https://github.com/GuilhermeGSousa/concerto
+
+permalink: /blog/:year/:title/
+
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  hard_wrap: false
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+feed:
+  path: feed.xml
+
+collections:
+  games:
+    output: true
+    permalink: /games/:name/
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: page
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+      type: games
+    values:
+      layout: game
+
+exclude:
+  - README.md
+  - LICENSE.md
+  - Gemfile
+  - Gemfile.lock
+  - scripts
+  - vendor
+  - node_modules

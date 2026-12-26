@@ -1,0 +1,60 @@
+---
+layout: default
+---
+{%- if page.play_url %}
+  {%- assign play_url = page.play_url %}
+{%- else %}
+  {%- assign play_url = page.url | append: 'play/' | relative_url %}
+{%- endif %}
+{%- assign engine_name = page.engine.name | default: site.engine.name %}
+{%- assign engine_url = page.engine.url | default: site.engine.url %}
+<article class="game">
+  <header class="game-header">
+    <h1>{{ page.title }}</h1>
+    {%- if page.description %}
+    <p class="lede">{{ page.description }}</p>
+    {%- endif %}
+  </header>
+
+  <div class="player" id="player" data-src="{{ play_url }}" data-title="{{ page.title | escape }}"
+       style="aspect-ratio: {{ page.aspect | default: '16 / 9' }}">
+    {%- if page.thumbnail %}
+    <img class="player-poster" src="{{ page.thumbnail | relative_url }}" alt="">
+    {%- endif %}
+    <button class="player-start" id="player-start" type="button">
+      <span class="player-start-icon" aria-hidden="true"></span>
+      Play
+    </button>
+  </div>
+  <div class="player-bar">
+    <span class="player-note">
+      {%- if page.download_size %}Downloads about {{ page.download_size }}. {% endif -%}
+      Needs a browser with WebGL2.
+    </span>
+    <span class="player-actions">
+      <button class="player-fullscreen" id="player-fullscreen" type="button" hidden>Fullscreen</button>
+      <a href="{{ play_url }}" target="_blank" rel="noopener">Open in a new tab</a>
+    </span>
+  </div>
+
+  <div class="prose game-body">
+    {{ content }}
+
+    <dl class="game-facts">
+      {%- if engine_name %}
+      <dt>Engine</dt>
+      <dd>{% if engine_url %}<a href="{{ engine_url }}">{{ engine_name }}</a>{% else %}{{ engine_name }}{% endif %}</dd>
+      {%- endif %}
+      {%- if page.source %}
+      <dt>Source</dt>
+      <dd><a href="{{ page.source }}">{{ page.source | remove: 'https://' }}</a></dd>
+      {%- endif %}
+      {%- if page.post %}
+      {%- assign related = site.posts | where: 'url', page.post | first %}
+      <dt>Write-up</dt>
+      <dd><a href="{{ page.post | relative_url }}">{% if related %}{{ related.title }}{% else %}Read the post{% endif %}</a></dd>
+      {%- endif %}
+    </dl>
+  </div>
+</article>
+<script src="{{ '/assets/js/player.js' | relative_url }}" defer></script>

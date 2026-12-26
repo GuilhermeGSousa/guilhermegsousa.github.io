@@ -1,0 +1,14 @@
+---
+layout: default
+title: Blog
+---
+<section class="listing">
+  <h1>Blog</h1>
+  {%- assign years = site.posts | group_by_exp: 'post', "post.date | date: '%Y'" %}
+  {%- for year in years %}
+  <h2 class="year">{{ year.name }}</h2>
+  {% include post-list.html posts=year.items %}
+  {%- else %}
+  <p class="empty">Nothing published yet.</p>
+  {%- endfor %}
+</section>

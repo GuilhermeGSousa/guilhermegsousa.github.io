@@ -1,0 +1,17 @@
+---
+layout: default
+title: Games
+---
+<section class="listing">
+  <h1>Games</h1>
+  <p class="listing-intro">
+    Games I've made, playable in the browser. The recent ones run on
+    <a href="{{ site.engine.url }}">{{ site.engine.name }}</a>, my own engine.
+  </p>
+  {%- assign games = site.games | sort: 'date' | reverse %}
+  {%- if games.size > 0 %}
+  {% include game-cards.html games=games %}
+  {%- else %}
+  <p class="empty">Nothing playable yet. Check back soon.</p>
+  {%- endif %}
+</section>
