@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 252" width="760" height="252" role="img" aria-labelledby="t d"><title id="t">The motion matching pipeline</title><desc id="d">The query is searched against the feature database to find the closest frame. The state is a frame number, which advances every frame, and the pose is looked up in the animation database.</desc><style>
+svg{--bg:#fbfaf8;--sf:#f2f0ec;--tx:#1c1c1e;--mu:#6a6a70;--ln:#a9a6a0;--ac:#0f766e;--on:#fff}
+@media (prefers-color-scheme:dark){svg{--bg:#131315;--sf:#1c1c1f;--tx:#e6e6e9;--mu:#9b9ba3;--ln:#5c5c64;--ac:#3cc6b4;--on:#131315}}
+text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:14px;fill:var(--tx);text-anchor:middle}
+.b{font-weight:650;font-size:15px}.h{font-weight:650;font-size:17px;text-anchor:start}.m{fill:var(--mu);font-size:13px}.s{text-anchor:start}
+.on{fill:var(--on)}.a{fill:var(--ac);font-weight:600}
+.box{fill:var(--sf);stroke:var(--ln);stroke-width:1.5}.net{fill:var(--ac)}.st{fill:var(--bg);stroke:var(--tx);stroke-width:2}
+.l{fill:none;stroke:var(--mu);stroke-width:1.75;marker-end:url(#m)}.la{fill:none;stroke:var(--ac);stroke-width:2.5;marker-end:url(#n)}
+.g{fill:none;stroke:var(--ln);stroke-width:1.5;stroke-dasharray:5 5}
+</style><defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--mu)"/></marker><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ac)"/></marker></defs><rect width="760" height="252" style="fill:var(--bg)"/>
+<text x="10" y="30" class="h">Motion matching</text>
+<rect x="10" y="56" width="125" height="70" rx="8" class="box"/>
+<text x="72" y="86" class="b">Query</text>
+<text x="72" y="106" class="m">pose + path</text>
+<rect x="180" y="56" width="140" height="70" rx="8" class="box"/>
+<text x="250.0" y="86" class="b">Search</text>
+<text x="250.0" y="106" class="m">find closest frame</text>
+<rect x="365" y="56" width="130" height="70" rx="35" class="st"/>
+<text x="430" y="86" class="b">State</text>
+<text x="430" y="106" class="m">frame number</text>
+<rect x="540" y="56" width="140" height="70" rx="8" class="box"/>
+<text x="610.0" y="86" class="b">Look up</text>
+<text x="610.0" y="106" class="m">read the frame</text>
+<text x="728" y="96" class="b">Pose</text>
+<path d="M137 91H177" class="l"/>
+<path d="M322 91H362" class="l"/>
+<path d="M497 91H537" class="l"/>
+<path d="M682 91H706" class="l"/>
+<rect x="360" y="171" width="140" height="70" rx="8" class="box"/>
+<text x="430.0" y="201" class="b">Advance</text>
+<text x="430.0" y="221" class="m">go to next frame</text>
+<path d="M410 128V168" class="l"/>
+<path d="M450 169V129" class="l"/>
+<path d="M180 180v52a70 9 0 0 0 140 0v-52" class="box"/><ellipse cx="250" cy="180" rx="70" ry="9" class="box"/>
+<text x="250" y="209" class="b">Feature</text>
+<text x="250" y="227" class="m">database</text>
+<path d="M250 169V129" class="l"/>
+<path d="M540 180v52a70 9 0 0 0 140 0v-52" class="box"/><ellipse cx="610" cy="180" rx="70" ry="9" class="box"/>
+<text x="610" y="209" class="b">Animation</text>
+<text x="610" y="227" class="m">database</text>
+<path d="M610 169V129" class="l"/>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 754" width="760" height="754" role="img" aria-labelledby="t d"><title id="t">One frame of the GPU crowd</title><desc id="d">Above the boundary, the CPU writes inputs, which are uploaded every frame. Everything below it runs on the GPU: one compute pass steps every character with the Stepper, searches with the Projector for characters that are due, then decompresses, inertializes and builds bone matrices. The render pass reads the bone matrices from a GPU buffer to skin every instance. The CPU never reads them back.</desc><style>
+svg{--bg:#fbfaf8;--sf:#f2f0ec;--tx:#1c1c1e;--mu:#6a6a70;--ln:#a9a6a0;--ac:#0f766e;--on:#fff}
+@media (prefers-color-scheme:dark){svg{--bg:#131315;--sf:#1c1c1f;--tx:#e6e6e9;--mu:#9b9ba3;--ln:#5c5c64;--ac:#3cc6b4;--on:#131315}}
+text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:14px;fill:var(--tx);text-anchor:middle}
+.b{font-weight:650;font-size:15px}.h{font-weight:650;font-size:17px;text-anchor:start}.m{fill:var(--mu);font-size:13px}.s{text-anchor:start}
+.on{fill:var(--on)}.a{fill:var(--ac);font-weight:600}
+.box{fill:var(--sf);stroke:var(--ln);stroke-width:1.5}.net{fill:var(--ac)}.st{fill:var(--bg);stroke:var(--tx);stroke-width:2}
+.l{fill:none;stroke:var(--mu);stroke-width:1.75;marker-end:url(#m)}.la{fill:none;stroke:var(--ac);stroke-width:2.5;marker-end:url(#n)}
+.g{fill:none;stroke:var(--ln);stroke-width:1.5;stroke-dasharray:5 5}
+.c{fill:var(--sf);stroke:var(--ln);stroke-width:.6}.f{fill:var(--ac);fill-opacity:.28}.k{fill:var(--ac)}.o{fill:none;stroke:var(--tx);stroke-width:1.5}.d{stroke:var(--ln);stroke-width:1}
+</style><defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--mu)"/></marker><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ac)"/></marker></defs><rect width="760" height="754" style="fill:var(--bg)"/>
+<rect x="10" y="10" width="740" height="94" rx="10" style="fill:var(--mu);fill-opacity:.16"/>
+<rect x="10" y="156" width="740" height="588" rx="10" style="fill:var(--ac);fill-opacity:.13"/>
+<path d="M0 130H760" style="stroke:var(--tx);stroke-width:3;stroke-dasharray:12 7"/>
+<text x="24" y="40" class="h" style="font-size:22px">CPU</text>
+<text x="24" y="184" class="h" style="font-size:22px">GPU</text>
+<rect x="180" y="25" width="536" height="64" rx="8" class="box"/>
+<text x="448" y="52" class="b">Write this frame’s inputs</text>
+<text x="448" y="72" class="m">transform and time step, plus the desired path for characters that search</text>
+<rect x="24" y="196" width="712" height="364" rx="8" class="g"/>
+<text x="38" y="222" class="b s">Compute pass</text>
+<path d="M260 89V265" class="la"/>
+<text x="274" y="121" class="a s">uploaded every frame</text>
+<text x="38" y="295" class="b s">1. Step</text>
+<text x="38" y="315" class="m s">every character</text>
+<text x="38" y="399" class="b s">2. Search</text>
+<text x="38" y="419" class="m s">only characters due</text>
+<text x="38" y="503" class="b s">3. Pose</text>
+<text x="38" y="523" class="m s">every character</text>
+<rect x="180" y="268" width="160" height="64" rx="8" class="net"/>
+<text x="260.0" y="295" class="b on">Stepper</text>
+<text x="260.0" y="315" class="on" style="font-size:13px">network</text>
+<rect x="368" y="268" width="160" height="64" rx="8" class="box"/>
+<text x="448.0" y="295" class="b">Integrate</text>
+<text x="448.0" y="315" class="m">advance the state</text>
+<rect x="180" y="372" width="160" height="64" rx="8" class="box"/>
+<text x="260.0" y="399" class="b">Query</text>
+<text x="260.0" y="419" class="m">pose + path</text>
+<rect x="368" y="372" width="160" height="64" rx="8" class="net"/>
+<text x="448.0" y="399" class="b on">Projector</text>
+<text x="448.0" y="419" class="on" style="font-size:13px">network</text>
+<rect x="556" y="372" width="160" height="64" rx="8" class="box"/>
+<text x="636.0" y="399" class="b">Jump</text>
+<text x="636.0" y="419" class="m">if the match is closer</text>
+<rect x="180" y="476" width="160" height="64" rx="8" class="net"/>
+<text x="260.0" y="503" class="b on">Decompressor</text>
+<text x="260.0" y="523" class="on" style="font-size:13px">network</text>
+<rect x="368" y="476" width="160" height="64" rx="8" class="box"/>
+<text x="448.0" y="503" class="b">Inertialize</text>
+<text x="448.0" y="523" class="m">smooth out jumps</text>
+<rect x="556" y="476" width="160" height="64" rx="8" class="box"/>
+<text x="636.0" y="503" class="b">Bone matrices</text>
+<text x="636.0" y="523" class="m">walk the skeleton</text>
+<path d="M340 300H365" class="l"/>
+<path d="M340 404H365" class="l"/>
+<path d="M528 404H553" class="l"/>
+<path d="M340 508H365" class="l"/>
+<path d="M528 508H553" class="l"/>
+<path d="M448 268V246H300V265" class="l"/>
+<text x="460" y="251" class="m s">repeat for each substep</text>
+<path d="M448 332V352H260V369" class="l"/>
+<path d="M636 436V456H260V473" class="l"/>
+<path d="M636 540V587" class="l"/>
+<rect x="536" y="590" width="200" height="46" rx="23" class="st"/>
+<text x="636" y="618" class="b">Bone palette buffer</text>
+<path d="M636 636V663" class="l"/>
+<rect x="24" y="666" width="712" height="64" rx="8" class="box"/>
+<text x="380" y="693" class="b">Render pass</text>
+<text x="380" y="713" class="m">the vertex shader reads the palette and skins every instance</text>
+<text x="38" y="610" class="m s">State, poses and bone matrices stay in GPU buffers.</text>
+<text x="38" y="630" class="m s">The CPU never reads them back.</text>
+</svg>
