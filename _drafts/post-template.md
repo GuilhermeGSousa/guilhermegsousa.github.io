@@ -29,6 +29,7 @@ $$
 > A blockquote, for asides or quoting someone.
 
 ![Alt text describing the image](/images/posts/example.png)
+*An optional caption, shown under the image.*
 
 | Column | Another |
 |--------|---------|

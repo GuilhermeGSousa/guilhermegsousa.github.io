@@ -330,6 +330,15 @@ img { max-width: 100%; height: auto; }
   border-radius: var(--radius);
 }
 
+/* A caption: an emphasised line directly under an image. */
+.prose img + em {
+  display: block;
+  margin: -1.25rem 0 1.75rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
 .prose table {
   width: 100%;
   border-collapse: collapse;
@@ -412,6 +421,17 @@ pre code { font-size: inherit; }
 
 .highlighter-rouge { margin-bottom: 1.25rem; }
 .highlight pre { margin: 0; }
+
+/* A language label: put {: data-lang="WGSL"} on the line under a code block. */
+.prose div.highlighter-rouge[data-lang]::before {
+  content: attr(data-lang);
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.2;
+  text-align: right;
+}
 
 /* Let code blocks reach a little past the text column on wide screens. */
 @media (min-width: 52rem) {
